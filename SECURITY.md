@@ -91,7 +91,7 @@ versions or downgrades.
 
 An `overrides` entry is allowed only when all of these are true:
 
-- It pins an **exact version** (for example `"minimatch": "11.0.1"`),
+- It pins an **exact version** (for example `"minimatch": "11.0.12"`),
   never a range.
 - Its reason is **documented** in a decision record or a QA pair (which
   advisory, which consumer, why an update of the direct dependency is
