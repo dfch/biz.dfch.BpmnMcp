@@ -4,8 +4,8 @@ created: '2026-11-22T11:18:57.854+01:00'
 id: af53edf7-26d6-4773-9465-471377e42e54
 status: accepted
 type: dec
-updated: '2026-12-10T12:00:00.000+01:00'
-version: 1.1.0
+updated: '2026-12-10T15:00:00.000+01:00'
+version: 1.2.0
 ---
 
 # Keep the Nested archunit minimatch Override and Dismiss Alert 1 as Tolerable Risk
@@ -32,6 +32,16 @@ and still declares `"minimatch": "^10.0.1"`, and that the `minimatch`
 note lists only a dev-dependency group bump. The question is how to
 handle the residual and the open alert while no compatible archunit
 release exists.
+
+Addendum (2026-12-10): Dependabot alert #3 reports a second advisory on
+the same nested copy, GHSA-c859-jr93-m5j4 (moderate: the output of
+`minimatch.escape()` can match more or less than the literal input,
+affected range `>=7.4.0 <=11.0.7`). The tree-wide pin (11.0.12) is not
+affected; only archunit's copy on 10.2.6 is. archunit never calls
+`minimatch.escape()`: its only `minimatch` call sites are `makeRe()` in
+`dist/src/common/regex-factory.js:116` and `minimatch()` in
+`dist/src/graph/graph-reporter.js:459`. The same decision applies to
+this advisory.
 
 ## Decision Drivers
 
@@ -82,6 +92,10 @@ leaves a permanently open, already-triaged alert that hides new ones.
   raise.
 - Dependabot alert #1 is dismissed as "tolerable risk" with a comment
   that cites this decision record.
+- Dependabot alert #3 (GHSA-c859-jr93-m5j4, added 2026-12-10) is
+  dismissed as "inaccurate" with a comment that cites this decision
+  record: the affected function, `minimatch.escape()`, is not called by
+  archunit, the only consumer of the 10.2.6 copy.
 - `npm audit` continues to report the residual locally as moderate
   (`archunit` -> `minimatch` 10.2.6; npm counts `minimatch` and its
   dependent `archunit` as two entries of the same advisory).
@@ -90,17 +104,18 @@ leaves a permanently open, already-triaged alert that hides new ones.
 - Exit trigger: when an ArchUnitTS release declares
   `minimatch >=11.0.1` or stops calling `minimatch.makeRe()`, upgrade archunit,
   remove the nested override, confirm with `npm ls minimatch --all` and
-  `npm audit`, and re-open the dismissed alert so that it closes as
-  fixed. Then mark this decision superseded.
+  `npm audit`, and re-open the dismissed alerts (#1 and #3) so that
+  they close as fixed. Then mark this decision superseded.
 
 ### Confirmation
 
 This decision is confirmed when the nested override is still in the
 root `package.json`, `npm audit` reports only this residual as
 moderate-or-higher, `npm audit --omit=dev` reports 0 vulnerabilities,
-the archunit architecture suite passes, and Dependabot alert #1 is
+the archunit architecture suite passes, Dependabot alert #1 is
 dismissed as "tolerable risk" with a comment citing this record
-(feat-33-dep-sec ACC-002 B).
+(feat-33-dep-sec ACC-002 B), and Dependabot alert #3 is dismissed as
+"inaccurate" with a comment citing this record.
 
 ## Roles and Responsibilities
 
@@ -191,3 +206,11 @@ https://github.com/LukasNiessen/ArchUnitTS/releases/tag/v2.5.5): "bump
 the minor-and-patch group across 1 directory with 9 updates" only.
 `npm audit fix --force` would downgrade archunit to 2.1.31 (breaking),
 rejected as in QA 7.0030.
+
+Evidence (2026-12-10, archunit 2.5.5): `grep -rn minimatch
+node_modules/archunit/dist` finds only `minimatch.makeRe(pattern)`
+(`dist/src/common/regex-factory.js:116`) and `minimatch(...)`
+(`dist/src/graph/graph-reporter.js:459`), with no call to `escape()`.
+`npm audit` reports GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (both
+moderate) on `archunit` -> `minimatch` 10.2.6 only; every other copy is
+on 11.0.12.

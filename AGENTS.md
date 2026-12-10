@@ -21,8 +21,13 @@ Feature plans live under `.specmgr/feat/<feat-id>/README.md`.
   (AGPL-3.0-only licensing with a two-line SPDX header in every
   source file, FOSS + local-only, the machine-gate culture). It
   outranks every other document here where they conflict.
-- **1 decision record** (`docs/dec/`): the chosen architecture and why,
-  including the options that were rejected and why.
+- **3 decision records** (`docs/dec/`):
+  - DEC fdc84432 (the architecture decision record): the chosen
+    architecture and why, including the options that were rejected and
+    why.
+  - DEC 5185d651: Node.js 26 as the sole supported runtime.
+  - DEC af53edf7: the nested archunit `minimatch` override and its
+    accepted dev-only residual (see `SECURITY.md`).
 - **10 requirement documents** (`docs/req/`): one testable requirement
   each (FOSS, local-only, create, change, import, export, validate,
   parse, MCP exposure, browser preview).
@@ -37,23 +42,24 @@ Feature plans live under `.specmgr/feat/<feat-id>/README.md`.
   preview), the file-backed source of truth under `docs/prc/`
   (`BPMN_MCP_DOCS_DIR`'s hardcoded `prc` subdirectory, each process
   named `prc-<uuid>-<slug>.bpmn`, matching the `<type>-<uuid>-<slug>`
-  convention this repository's spec documents used at the time), grid-placed BPMN DI,
-  the localhost:8080 read-only bpmn-js Viewer preview, `.bpmnlintrc`
-  with `bpmnlint:recommended`, the npm/tsc/vitest toolchain, and the
-  AGPLv3 license.
+  convention this repository's spec documents used at the time),
+  grid-placed BPMN DI, the localhost:8080 read-only bpmn-js Viewer
+  preview, `.bpmnlintrc` with `bpmnlint:recommended`, the
+  npm/tsc/vitest toolchain, and the AGPLv3 license.
 
 These came out of two interactive sessions with an AI coding agent:
-the research and planning session (2026-10-22) behind the decision
-record, the requirements, and the research Q&A, and the follow-up
-implementation session (2026-10-23) behind the implementation Q&A.
-They are the single source of truth for scope and rationale. Read
-the constitution first (it is short), then the decision record,
-then the requirements, then the research Q&A for background, and
-the implementation Q&A before starting the first draft. Do not
+the research and planning session (2026-10-22) behind the
+architecture decision record, the requirements, and the research
+Q&A, and the follow-up implementation session (2026-10-23) behind
+the implementation Q&A. They are the single source of truth for
+scope and rationale. Read the constitution first (it is short), then
+the architecture decision record, then the requirements, then the
+research Q&A for background, and the implementation Q&A before
+starting the first draft. Do not
 re-derive this research from scratch — it is already captured
 there.
 
-## Chosen architecture (full rationale in the decision record)
+## Chosen architecture (full rationale in DEC fdc84432)
 
 - **Implementation language: Node.js / TypeScript** — not Python,
   despite the `pyproject.toml` / `uv.lock` / `.venv` already present in
@@ -90,7 +96,7 @@ edit the same diagram in real time, using bpmn-js's full Modeler
 (drag/drop, connect, delete — all built in; `bpmn-js-properties-panel`
 optionally added later for editing names/ids/attributes through the
 UI). If this is undertaken later, follow the `yctimlin/mcp_excalidraw`
-architecture referenced in the decision record's "More Information"
+architecture referenced in DEC fdc84432's "More Information"
 section (a separate canvas-server process — web UI + REST + WebSocket
 sync — driven by a thin MCP client) rather than starting from scratch.
 
@@ -135,5 +141,5 @@ pairs 0.0210-0.0290).
    hosting a `bpmn-js` Viewer page, opened in the user's default
    browser after an agent-driven change.
 4. Check the result against each requirement document's "Description"
-   and against the decision record's "Confirmation" section before
+   and against DEC fdc84432's "Confirmation" section before
    considering Stage 1 done.

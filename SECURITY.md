@@ -135,6 +135,14 @@ Current dismissals:
   trigger: an archunit release that declares `minimatch >=11.0.1` or
   stops calling `makeRe()`. `npm audit` still shows this advisory
   locally (as 2 moderate entries); it is below the CI `high` threshold.
+- [Dependabot alert #3](https://github.com/dfch/biz.dfch.BpmnMcp/security/dependabot/3),
+  [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+  (moderate, the same `minimatch` 10.2.6 copy under `archunit`):
+  dismissed as inaccurate on 2026-12-10, per the same DEC
+  af53edf7-26d6-4773-9465-471377e42e54 (version 1.2.0). The advisory
+  affects only `minimatch.escape()`, which archunit does not call. Same
+  exit trigger as alert #1. `npm audit` reports it in the same 2
+  moderate entries as alert #1.
 
 ### A new advisory against an unchanged lockfile
 
