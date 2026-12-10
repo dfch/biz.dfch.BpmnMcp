@@ -4,7 +4,7 @@ This document describes the development setup, the coding conventions,
 and the procedures for this repository. The inviolable principles
 live in `CONSTITUTION.md`; the rationale and decision history for
 every convention live in the implementation Q&A
-(`docs/qa/qa-818fac76-96fb-4e3c-acb8-e5520fab5913-*.md`, pairs
+(`docs/qa/en/81/818fac76-96fb-4e3c-acb8-e5520fab5913-*.md`, pairs
 0.0210-0.0290 and 1.0070). If this document and a machine config
 disagree, the config wins - it is what CI enforces (QA 0.0210).
 

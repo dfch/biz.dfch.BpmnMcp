@@ -27,7 +27,7 @@ be configurable.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 

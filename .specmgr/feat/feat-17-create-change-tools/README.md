@@ -92,7 +92,7 @@ GitHub issue #17.
 ### Related Decisions
 
 - DEC fdc84432-1b48-4eb9-82e0-ec13cb8cf8ba: Use a Node/TypeScript MCP Server for Agent-Driven BPMN Modeling
-- QA pairs 1.0010/1.0050/1.0060/1.0070 (docs/qa/qa-818fac76): the seven-tool surface, DI placement, explicit-only validation, phasing
+- QA pairs 1.0010/1.0050/1.0060/1.0070 (docs/qa/en/81/818fac76): the seven-tool surface, DI placement, explicit-only validation, phasing
 
 ### Task List
 

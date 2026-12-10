@@ -26,7 +26,7 @@ reference individual elements by id.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 

@@ -12,31 +12,32 @@ entirely locally / on-premises, with no mandatory cloud dependency.
 Before writing any code, read the specification artifacts in this
 repository. They are standard Markdown files with YAML frontmatter
 (the `specmgr` document format — plain-readable even without specmgr
-tooling configured in this repo), with filenames starting with `dec-`,
-`req-`, or `qa-`. Locate them with a repository-wide search for those
-prefixes if they are not in an obvious `docs/` folder.
+tooling configured in this repo), stored in specmgr's sharded layout
+`docs/<type>/<language>/<id[:2]>/<uuid>-<slug>.md` (for example
+`docs/dec/en/fd/fdc84432-...md`; `<type>` is `dec`, `req`, or `qa`).
+Feature plans live under `.specmgr/feat/<feat-id>/README.md`.
 
 - **1 constitution** (`CONSTITUTION.md`): the inviolable principles
   (AGPL-3.0-only licensing with a two-line SPDX header in every
   source file, FOSS + local-only, the machine-gate culture). It
   outranks every other document here where they conflict.
-- **1 decision record** (`dec-*.md`): the chosen architecture and why,
+- **1 decision record** (`docs/dec/`): the chosen architecture and why,
   including the options that were rejected and why.
-- **10 requirement documents** (`req-*.md`): one testable requirement
+- **10 requirement documents** (`docs/req/`): one testable requirement
   each (FOSS, local-only, create, change, import, export, validate,
   parse, MCP exposure, browser preview).
-- **1 research Q&A document** (`qa-*.md`, 2026-10-22): the full
+- **1 research Q&A document** (`docs/qa/`, 2026-10-22): the full
   research/elicitation record — the BPMN tooling landscape that was
   surveyed, why both bpmn-moddle and bpmnlint are needed, the
   MCP-vs-OpenCode-plugin tradeoff, the Python-vs-Node.js resolution,
   and the bpmn-js licensing note.
-- **1 implementation Q&A document** (`qa-*.md`, 2026-10-23): the
+- **1 implementation Q&A document** (`docs/qa/`, 2026-10-23): the
   first-draft implementation decisions for GitHub issue #1 — the seven
   MCP tools (create, change, import, export, validate, parse,
   preview), the file-backed source of truth under `docs/prc/`
   (`BPMN_MCP_DOCS_DIR`'s hardcoded `prc` subdirectory, each process
-  named `prc-<uuid>-<slug>.bpmn`, matching this repository's own
-  `<type>-<uuid>-<slug>` document convention), grid-placed BPMN DI,
+  named `prc-<uuid>-<slug>.bpmn`, matching the `<type>-<uuid>-<slug>`
+  convention this repository's spec documents used at the time), grid-placed BPMN DI,
   the localhost:8080 read-only bpmn-js Viewer preview, `.bpmnlintrc`
   with `bpmnlint:recommended`, the npm/tsc/vitest toolchain, and the
   AGPLv3 license.
@@ -118,7 +119,7 @@ file without it (CONSTITUTION principle 1, QA 0.0290). Allman was
 considered and dropped 2026-10-24 (it contradicted the Google
 style the conventions cite); the complexity threshold is a user-set
 config value, not a fixed requirement. Decision record and
-rationale: the implementation Q&A (`docs/qa/qa-818fac76-...`,
+rationale: the implementation Q&A (`docs/qa/en/81/818fac76-...`,
 pairs 0.0210-0.0290).
 
 ## Suggested next steps for implementation

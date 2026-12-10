@@ -128,7 +128,7 @@ Current dismissals:
   (moderate, `minimatch` 10.2.6 under the dev dependency `archunit`):
   dismissed as tolerable risk on 2026-11-22, per DEC
   af53edf7-26d6-4773-9465-471377e42e54
-  (`docs/dec/dec-af53edf7-26d6-4773-9465-471377e42e54-*.md`). archunit
+  (`docs/dec/en/af/af53edf7-26d6-4773-9465-471377e42e54-*.md`). archunit
   still calls `minimatch.makeRe()`, which `minimatch` 11.0.1 removed,
   so a nested override keeps archunit's copy on 10.2.6. Its glob
   patterns come only from this repository's committed code. Exit

@@ -28,7 +28,7 @@ validate, parse).
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 
