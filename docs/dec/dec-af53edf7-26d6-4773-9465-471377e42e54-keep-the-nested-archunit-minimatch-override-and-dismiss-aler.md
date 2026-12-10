@@ -4,8 +4,8 @@ created: '2026-11-22T11:18:57.854+01:00'
 id: af53edf7-26d6-4773-9465-471377e42e54
 status: accepted
 type: dec
-updated: '2026-11-22T11:22:04.727+01:00'
-version: 1.0.0
+updated: '2026-12-10T12:00:00.000+01:00'
+version: 1.1.0
 ---
 
 # Keep the Nested archunit minimatch Override and Dismiss Alert 1 as Tolerable Risk
@@ -73,8 +73,13 @@ leaves a permanently open, already-triaged alert that hides new ones.
 ### Consequences
 
 - The root `package.json` keeps `"archunit": { "minimatch": "10.2.6" }`
-  in `overrides`; the tree-wide `"minimatch": "11.0.1"` pin stays for
-  every other consumer.
+  in `overrides`; the tree-wide exact `minimatch` pin stays for every
+  other consumer. It was `"minimatch": "11.0.1"` when this decision was
+  made; on 2026-12-10 it was raised to `"minimatch": "11.0.12"`, because
+  GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4 (high, affected range up
+  to 11.0.7) made 11.0.1 fail the CI full-tree `high` audit gate. The
+  nested archunit override and this decision are unchanged by that
+  raise.
 - Dependabot alert #1 is dismissed as "tolerable risk" with a comment
   that cites this decision record.
 - `npm audit` continues to report the residual locally as moderate
