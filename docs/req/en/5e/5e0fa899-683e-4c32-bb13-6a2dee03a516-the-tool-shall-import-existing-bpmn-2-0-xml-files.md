@@ -26,7 +26,7 @@ bpmn-moddle for structural parsing.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 

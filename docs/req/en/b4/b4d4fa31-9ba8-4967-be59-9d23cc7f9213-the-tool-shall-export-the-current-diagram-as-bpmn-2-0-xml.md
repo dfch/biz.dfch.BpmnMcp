@@ -26,7 +26,7 @@ for opening in any BPMN 2.0 compliant tool.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 

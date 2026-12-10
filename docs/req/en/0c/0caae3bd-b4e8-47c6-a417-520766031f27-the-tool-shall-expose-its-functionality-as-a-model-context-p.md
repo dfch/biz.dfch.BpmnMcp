@@ -28,7 +28,7 @@ agent or editor.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 

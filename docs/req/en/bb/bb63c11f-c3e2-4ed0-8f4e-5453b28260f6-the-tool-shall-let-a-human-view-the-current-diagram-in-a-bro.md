@@ -27,7 +27,7 @@ diagram) rather than a continuously live, two-way synchronized canvas.
 
 ## Level
 
-MUST
+SRS
 
 ## Priority
 
