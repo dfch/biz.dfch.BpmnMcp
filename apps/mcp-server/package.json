@@ -18,7 +18,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "bpmn-js": "^18.33.1",
     "bpmn-moddle": "^10.4.0",
     "bpmnlint": "^12.2.0",
